@@ -206,37 +206,32 @@
             transform-origin: left center;
         }
 
-        /* Directional fill-wipe buttons (shared across app) */
-        .bh-btn-wipe {
-            position: relative;
-            overflow: hidden;
-            isolation: isolate;
-            transition: color 0.45s var(--ease-editorial), border-color 0.45s var(--ease-editorial), box-shadow 0.45s var(--ease-editorial);
+        /* Calm outline-only button hovers — buttons always keep their resting colour and text */
+        .bh-btn-hover {
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+            transition: outline-color 0.25s var(--ease-editorial), border-color 0.25s var(--ease-editorial), box-shadow 0.25s var(--ease-editorial);
         }
-        .bh-btn-wipe::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            transform: scaleX(0);
-            transform-origin: right center;
-            transition: transform 0.5s var(--ease-editorial);
+        .bh-btn-solid-light:not(:disabled):hover,
+        .bh-btn-solid-light:not(:disabled):focus-visible {
+            outline-color: #381F49;
+            outline-offset: 2px;
         }
-        .bh-btn-wipe:not(:disabled):hover::before,
-        .bh-btn-wipe:not(:disabled):focus-visible::before {
-            transform: scaleX(1);
-            transform-origin: left center;
+        .bh-btn-white-outline {
+            outline: 1.5px solid transparent;
+            outline-offset: 0px;
         }
-        .bh-btn-primary::before { background-color: #704287; }
-        .bh-btn-gold::before { background-color: #381F49; }
-        .bh-btn-gold:not(:disabled):hover,
-        .bh-btn-gold:not(:disabled):focus-visible { color: #F2BE42; }
-        .bh-btn-gold-dark::before { background-color: #FFFFFF; }
-        .bh-btn-gold-dark:not(:disabled):hover,
-        .bh-btn-gold-dark:not(:disabled):focus-visible { color: #381F49; }
-        .bh-btn-outline::before { background-color: #381F49; }
-        .bh-btn-outline:not(:disabled):hover,
-        .bh-btn-outline:not(:disabled):focus-visible { color: #FFFFFF; border-color: #381F49; }
+        .bh-btn-white-outline:not(:disabled):hover,
+        .bh-btn-white-outline:not(:disabled):focus-visible {
+            border-color: #381F49;
+            outline-color: #381F49;
+            outline-offset: 0px;
+        }
+        .bh-btn-solid-dark:not(:disabled):hover,
+        .bh-btn-solid-dark:not(:disabled):focus-visible {
+            outline: 2px solid #F2BE42;
+            outline-offset: 2px;
+        }
 
         /* Sliding hairline link underlines (shared across app) */
         .bh-link {
@@ -293,7 +288,7 @@
                 opacity: 1 !important;
                 transition: none !important;
             }
-            .bh-btn-wipe::before, .bh-link::after, .bh-accordion-body, .bh-feature-card, .bh-feature-ring-img, .bh-feature-top-rule {
+            .bh-btn-hover, .bh-link::after, .bh-accordion-body, .bh-feature-card, .bh-feature-ring-img, .bh-feature-top-rule {
                 transition: none !important;
             }
         }

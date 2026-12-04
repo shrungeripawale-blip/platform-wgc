@@ -85,12 +85,12 @@ export const Button: React.FC<ButtonProps> = ({
   const baseStyle = "inline-flex items-center justify-center rounded-lg font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
   
   const variants = {
-    primary: "bh-btn-wipe bh-btn-primary bg-[#381F49] text-white focus:ring-[#704287] shadow-sm",
-    secondary: "bg-[#ECE9ED] text-[#381F49] hover:bg-[#e1dce5] focus:ring-[#704287]",
-    outline: "bh-btn-wipe bh-btn-outline border border-[#634B6F] bg-white text-[#381F49] focus:ring-[#704287]",
-    ghost: "bg-transparent text-[#634B6F] hover:bg-[#ECE9ED] hover:text-[#381F49] focus:ring-[#704287]",
-    gold: "bh-btn-wipe bh-btn-gold bg-[#F2BE42] text-black focus:ring-[#F2BE42] shadow-sm",
-    'gold-dark': "bh-btn-wipe bh-btn-gold-dark bg-[#F2BE42] text-black focus:ring-[#F2BE42] focus:ring-offset-[#381F49] shadow-md"
+    primary: "bh-btn-hover bh-btn-solid-light bg-[#381F49] text-white focus:ring-[#704287] shadow-sm",
+    secondary: "bh-btn-hover bh-btn-solid-light bg-[#ECE9ED] text-[#381F49] focus:ring-[#704287]",
+    outline: "bh-btn-hover bh-btn-white-outline border border-[#634B6F] bg-white text-[#381F49] focus:ring-[#704287]",
+    ghost: "bh-btn-hover bh-btn-solid-light bg-transparent text-[#634B6F] focus:ring-[#704287]",
+    gold: "bh-btn-hover bh-btn-solid-light bg-[#F2BE42] text-black focus:ring-[#F2BE42] shadow-sm",
+    'gold-dark': "bh-btn-hover bh-btn-solid-dark bg-[#F2BE42] text-black focus:ring-[#F2BE42] focus:ring-offset-[#381F49] shadow-md"
   };
 
   const sizes = {
@@ -135,7 +135,7 @@ export const NoticeModal: React.FC<{ title: string; message: string; onClose: ()
     <div className="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-[#E6E9ED] overflow-hidden flex flex-col" onClick={e => e.stopPropagation()}>
       <div className="p-4 border-b border-[#E6E9ED] flex justify-between items-center bg-[#ECE9ED]">
         <h3 className="font-semibold text-[#381F49] flex items-center"><AlertCircle className="w-5 h-5 mr-2 text-[#704287]" /> {title}</h3>
-        <button onClick={onClose} className="p-1 text-[#634B6F] hover:text-[#381F49] rounded-full hover:bg-black/5 transition-colors">
+        <button onClick={onClose} className="p-1 text-[#634B6F] rounded-full hover:outline hover:outline-[1.5px] hover:outline-[#381F49] transition-all">
           <X className="w-5 h-5" />
         </button>
       </div>
@@ -210,7 +210,7 @@ const LanguageSelector: React.FC = () => {
     <div className="relative">
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-1.5 px-2.5 py-2 text-sm font-medium text-white hover:bg-[#704287] rounded-md transition-colors"
+        className="flex items-center gap-1.5 px-2.5 py-2 text-sm font-medium text-white rounded-md hover:outline hover:outline-2 hover:outline-[#F2BE42] hover:outline-offset-2 transition-all"
         title="Language"
       >
         <Globe className="w-5 h-5" />
@@ -266,7 +266,7 @@ export const ShareBand: React.FC = () => {
   };
 
   const enc = encodeURIComponent;
-  const optionClass = "flex items-center w-full px-4 py-3 rounded-lg border border-[#E6E9ED] text-sm font-medium text-black hover:bg-[#ECE9ED] hover:text-[#381F49] transition-colors";
+  const optionClass = "flex items-center w-full px-4 py-3 rounded-lg border border-[#E6E9ED] bg-white text-sm font-medium text-black hover:border-[#381F49] hover:outline hover:outline-1 hover:outline-[#381F49] transition-all";
 
   return (
     <section ref={band.ref} className={`relative bg-[#ECE9ED] ${band.inView ? 'is-inview' : ''}`}>
@@ -291,7 +291,7 @@ export const ShareBand: React.FC = () => {
           <div className="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-[#E6E9ED] overflow-hidden flex flex-col" onClick={e => e.stopPropagation()}>
             <div className="p-4 border-b border-[#E6E9ED] flex justify-between items-center bg-[#ECE9ED]">
               <h3 className="font-semibold text-[#381F49]">Share Goldify</h3>
-              <button onClick={() => setShowOptions(false)} className="p-1 text-[#634B6F] hover:text-[#381F49] rounded-full hover:bg-black/5 transition-colors">
+              <button onClick={() => setShowOptions(false)} className="p-1 text-[#634B6F] rounded-full hover:outline hover:outline-[1.5px] hover:outline-[#381F49] transition-all">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -386,9 +386,9 @@ export const TopNav: React.FC<{
               <>
                 <div className="flex-1 flex items-center">
                   {isLoggedIn && (
-                    <button 
-                      onClick={() => onNavigate('dashboard')}
-                      className="p-2 text-white hover:bg-[#704287] rounded-md transition-colors"
+                    <button
+                      onClick={() => handleNav('dashboard')}
+                      className="p-2 text-white rounded-md hover:outline hover:outline-2 hover:outline-[#F2BE42] hover:outline-offset-2 transition-all"
                       title="Home"
                     >
                       <Home className="w-6 h-6" />
@@ -417,7 +417,7 @@ export const TopNav: React.FC<{
                 <div className="relative">
                   <button 
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
-                    className="p-2 text-white hover:bg-[#704287] rounded-md transition-colors"
+                    className="p-2 text-white rounded-md hover:outline hover:outline-2 hover:outline-[#F2BE42] hover:outline-offset-2 transition-all"
                     aria-label="Menu"
                   >
                     {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -461,7 +461,7 @@ export const PageHeader: React.FC<{ title: string; onBack?: () => void; action?:
   <div className="flex items-center justify-between mb-6 sm:mb-8">
     <div className="flex items-center">
       {onBack && (
-        <button onClick={onBack} className="mr-4 p-2 -ml-2 text-[#634B6F] hover:text-[#381F49] hover:bg-[#ECE9ED] rounded-full transition-colors">
+        <button onClick={onBack} className="mr-4 p-2 -ml-2 text-[#634B6F] rounded-full hover:outline hover:outline-[1.5px] hover:outline-[#381F49] transition-all">
           <ChevronLeft className="w-5 h-5" />
         </button>
       )}

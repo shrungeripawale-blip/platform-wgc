@@ -202,14 +202,14 @@ export const DashboardView: React.FC<DashboardProps> = ({ user, onNavigate, onEd
                         {!isSelectMode && (
                           <div className="absolute inset-0 bg-[#381F49]/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                             <button
-                              className="p-2 bg-white text-[#381F49] rounded-full hover:bg-[#ECE9ED] transition-colors"
+                              className="p-2 bg-white text-[#381F49] rounded-full hover:outline hover:outline-2 hover:outline-[#F2BE42] hover:outline-offset-2 transition-all"
                               title="Preview"
                               onClick={(e) => { e.stopPropagation(); setPreviewCampaign(campaign); }}
                             >
                               <Eye className="w-4 h-4" />
                             </button>
                             <button
-                              className="p-2 bg-[#381F49] text-[#F2BE42] rounded-full hover:bg-[#704287] transition-colors"
+                              className="p-2 bg-[#381F49] text-[#F2BE42] rounded-full hover:outline hover:outline-2 hover:outline-[#F2BE42] hover:outline-offset-2 transition-all"
                               title="Download"
                               onClick={(e) => handleDownload(e, campaign.name)}
                             >
@@ -228,7 +228,7 @@ export const DashboardView: React.FC<DashboardProps> = ({ user, onNavigate, onEd
 
                         {!isSelectMode && (
                           <button
-                            className="text-[#634B6F] hover:text-[#381F49] p-1 rounded-md hover:bg-[#ECE9ED]"
+                            className="text-[#634B6F] p-1 rounded-md hover:outline hover:outline-[1.5px] hover:outline-[#381F49] transition-all"
                             onClick={(e) => {
                               e.stopPropagation();
                               setOpenMenuId(openMenuId === campaign.id ? null : campaign.id);
@@ -297,7 +297,7 @@ export const DashboardView: React.FC<DashboardProps> = ({ user, onNavigate, onEd
           <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-[#E6E9ED] overflow-hidden flex flex-col">
             <div className="p-4 border-b border-[#E6E9ED] flex justify-between items-center bg-[#ECE9ED]">
               <h3 className="font-semibold text-[#381F49]">Download Campaigns</h3>
-              <button onClick={() => setShowDownloadModal(false)} className="p-1 text-[#634B6F] hover:text-[#381F49] rounded-full hover:bg-black/5 transition-colors">
+              <button onClick={() => setShowDownloadModal(false)} className="p-1 text-[#634B6F] rounded-full hover:outline hover:outline-[1.5px] hover:outline-[#381F49] transition-all">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -342,8 +342,8 @@ export const DashboardView: React.FC<DashboardProps> = ({ user, onNavigate, onEd
               </div>
             </div>
             <div className="mt-6 flex space-x-4">
-              <Button variant="outline" onClick={() => setPreviewCampaign(null)}>Close</Button>
-              <Button variant="gold" onClick={(e) => { handleDownload(e, previewCampaign.name); setPreviewCampaign(null); }}><Download className="w-4 h-4 mr-2" /> Download</Button>
+              <Button variant="outline" className="bh-btn-solid-dark" onClick={() => setPreviewCampaign(null)}>Close</Button>
+              <Button variant="gold-dark" onClick={(e) => { handleDownload(e, previewCampaign.name); setPreviewCampaign(null); }}><Download className="w-4 h-4 mr-2" /> Download</Button>
             </div>
           </div>
         </div>
@@ -526,7 +526,7 @@ export const StoreManagementView: React.FC<StoreManagementProps> = ({ user, onNa
           <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-[#E6E9ED] overflow-hidden flex flex-col">
             <div className="p-4 border-b border-[#E6E9ED] flex justify-between items-center bg-[#ECE9ED]">
               <h3 className="font-semibold text-[#381F49]">Upload Store Logo</h3>
-              <button onClick={closeModal} className="p-1 text-[#634B6F] hover:text-[#381F49] rounded-full hover:bg-black/5 transition-colors">
+              <button onClick={closeModal} className="p-1 text-[#634B6F] rounded-full hover:outline hover:outline-[1.5px] hover:outline-[#381F49] transition-all">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -717,7 +717,7 @@ export const ProfileView: React.FC<ProfileProps> = ({ user, onNavigate, onUpdate
                   <button
                     type="button"
                     onClick={() => handleRemoveStore(store.id)}
-                    className="absolute top-3 right-3 p-1.5 text-[#634B6F] hover:text-red-500 hover:bg-red-50 rounded-md transition-colors"
+                    className="absolute top-3 right-3 p-1.5 text-[#634B6F] rounded-md hover:outline hover:outline-[1.5px] hover:outline-red-500 transition-all"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -796,7 +796,7 @@ export const ProfileView: React.FC<ProfileProps> = ({ user, onNavigate, onUpdate
           <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-[#E6E9ED] overflow-hidden flex flex-col">
             <div className="p-4 border-b border-[#E6E9ED] flex justify-between items-center bg-[#ECE9ED]">
               <h3 className="font-semibold text-[#381F49]">Upload Store Logo</h3>
-              <button onClick={closeModal} className="p-1 text-[#634B6F] hover:text-[#381F49] rounded-full hover:bg-black/5 transition-colors">
+              <button onClick={closeModal} className="p-1 text-[#634B6F] rounded-full hover:outline hover:outline-[1.5px] hover:outline-[#381F49] transition-all">
                 <X className="w-5 h-5" />
               </button>
             </div>

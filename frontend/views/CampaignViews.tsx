@@ -316,7 +316,7 @@ export const GalleryView: React.FC<FlowProps> = ({ onNavigate, onSelectTemplate,
                   </div>
                   <button
                     onClick={(e) => { e.stopPropagation(); setPreviewTemplate(template); }}
-                    className="p-2 text-[#634B6F] hover:text-[#381F49] hover:bg-[#ECE9ED] rounded-full transition-colors flex-shrink-0 -mt-1 -mr-2 z-30"
+                    className="p-2 text-[#634B6F] rounded-full hover:outline hover:outline-[1.5px] hover:outline-[#381F49] transition-all flex-shrink-0 -mt-1 -mr-2 z-30"
                     title="Preview"
                   >
                     <Eye className="w-5 h-5" />
@@ -343,7 +343,7 @@ export const GalleryView: React.FC<FlowProps> = ({ onNavigate, onSelectTemplate,
                   <span className={`inline-block text-[11px] font-medium px-2.5 py-0.5 rounded-full ${CATEGORY_BADGE_STYLES[previewTemplate.category] || 'bg-[#ECE9ED] text-[#381F49]'}`}>{previewTemplate.category}</span>
                   <h2 className="text-2xl font-bold text-black mt-2">{previewTemplate.name}</h2>
                 </div>
-                <button onClick={() => setPreviewTemplate(null)} className="p-2 bg-[#ECE9ED] text-[#634B6F] rounded-full hover:bg-[#e1dce5] hover:text-[#381F49] transition-colors">
+                <button onClick={() => setPreviewTemplate(null)} className="p-2 bg-[#ECE9ED] text-[#634B6F] rounded-full hover:outline hover:outline-[1.5px] hover:outline-[#381F49] transition-all">
                   <X className="w-5 h-5" />
                 </button>
               </div>
@@ -577,10 +577,10 @@ export const EditorView: React.FC<FlowProps> = ({ onNavigate, selectedTemplates,
           {/* Carousel Controls */}
           {previewCombinations.length > 1 && (
             <div className="absolute inset-x-0 top-[55%] -translate-y-1/2 flex justify-between px-1 sm:px-4 z-20 pointer-events-none">
-              <button onClick={prevPreview} className="pointer-events-auto p-1 sm:p-2 bg-white/90 hover:bg-white text-[#381F49] rounded-full shadow-md backdrop-blur-sm transition-all">
+              <button onClick={prevPreview} className="pointer-events-auto p-1 sm:p-2 bg-white text-[#381F49] rounded-full shadow-md hover:outline hover:outline-2 hover:outline-[#381F49] hover:outline-offset-1 transition-all">
                 <ChevronLeft className="w-4 h-4 sm:w-6 sm:h-6" />
               </button>
-              <button onClick={nextPreview} className="pointer-events-auto p-1 sm:p-2 bg-white/90 hover:bg-white text-[#381F49] rounded-full shadow-md backdrop-blur-sm transition-all">
+              <button onClick={nextPreview} className="pointer-events-auto p-1 sm:p-2 bg-white text-[#381F49] rounded-full shadow-md hover:outline hover:outline-2 hover:outline-[#381F49] hover:outline-offset-1 transition-all">
                 <ChevronRight className="w-4 h-4 sm:w-6 sm:h-6" />
               </button>
             </div>
@@ -774,7 +774,7 @@ export const EditorView: React.FC<FlowProps> = ({ onNavigate, selectedTemplates,
           <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-[#E6E9ED] overflow-hidden flex flex-col">
             <div className="p-4 border-b border-[#E6E9ED] flex justify-between items-center bg-[#ECE9ED]">
               <h3 className="font-semibold text-[#381F49]">Upload {uploadType === 'logo' ? 'Store Logo' : 'Jewellery Piece'}</h3>
-              <button onClick={closeModal} className="p-1 text-[#634B6F] hover:text-[#381F49] rounded-full hover:bg-black/5 transition-colors">
+              <button onClick={closeModal} className="p-1 text-[#634B6F] rounded-full hover:outline hover:outline-[1.5px] hover:outline-[#381F49] transition-all">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -972,10 +972,10 @@ export const DownloadView: React.FC<FlowProps> = ({ onNavigate, draft, selectedT
                     <p className="text-xs font-light text-[#634B6F]">{getRatioDisplayLabel(file.template.ratioId, file.template.ratioClass)} • {downloadFormat === 'digital' ? 'PNG' : 'PDF'}</p>
                   </div>
                   <div className="flex space-x-1 flex-shrink-0">
-                    <button onClick={() => setPreviewItem(file)} className="p-2 text-[#634B6F] hover:text-[#381F49] hover:bg-[#ECE9ED] rounded-full transition-colors flex items-center justify-center" title="Preview">
+                    <button onClick={() => setPreviewItem(file)} className="p-2 text-[#634B6F] rounded-full hover:outline hover:outline-[1.5px] hover:outline-[#381F49] transition-all flex items-center justify-center" title="Preview">
                       <Eye className="w-5 h-5" />
                     </button>
-                    <button onClick={handleDownload} className="p-2 text-[#704287] hover:text-[#381F49] hover:bg-[#ECE9ED] rounded-full transition-colors flex items-center justify-center" title="Download">
+                    <button onClick={handleDownload} className="p-2 text-[#704287] rounded-full hover:outline hover:outline-[1.5px] hover:outline-[#381F49] transition-all flex items-center justify-center" title="Download">
                       <Download className="w-5 h-5" />
                     </button>
                   </div>
@@ -1006,8 +1006,8 @@ export const DownloadView: React.FC<FlowProps> = ({ onNavigate, draft, selectedT
               />
             </div>
             <div className="mt-6 flex space-x-4">
-              <Button variant="outline" onClick={() => setPreviewItem(null)}>Close</Button>
-              <Button variant="gold" onClick={() => { handleDownload(); setPreviewItem(null); }}><Download className="w-4 h-4 mr-2" /> Download</Button>
+              <Button variant="outline" className="bh-btn-solid-dark" onClick={() => setPreviewItem(null)}>Close</Button>
+              <Button variant="gold-dark" onClick={() => { handleDownload(); setPreviewItem(null); }}><Download className="w-4 h-4 mr-2" /> Download</Button>
             </div>
           </div>
         </div>

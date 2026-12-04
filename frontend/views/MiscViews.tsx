@@ -33,7 +33,7 @@ export const HelpView: React.FC<MiscViewProps> = ({ onBack }) => {
         <div className="border-t border-[#E6E9ED] pt-8">
           <h3 className="text-lg font-semibold text-black mb-2">Still Need Help?</h3>
           <p className="text-[#634B6F] font-normal text-sm mb-4">Our support team is available Monday to Friday, 9am to 6pm.</p>
-          <a href="mailto:support@goldify.com" className="inline-flex items-center justify-center rounded-lg font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 bg-[#ECE9ED] text-[#381F49] hover:bg-[#e1dce5] px-4 py-2.5 text-sm">
+          <a href="mailto:support@goldify.com" className="bh-btn-hover bh-btn-solid-light inline-flex items-center justify-center rounded-lg font-semibold focus:outline-none focus:ring-2 focus:ring-offset-2 bg-[#ECE9ED] text-[#381F49] px-4 py-2.5 text-sm">
             Contact Support
           </a>
         </div>
@@ -178,7 +178,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="p-1.5 text-white/80 hover:text-white rounded-full hover:bg-white/10 transition-colors"
+            className="p-1.5 text-white/80 rounded-full hover:outline hover:outline-2 hover:outline-[#F2BE42] hover:outline-offset-1 transition-all"
           >
             <X className="w-5 h-5" />
           </button>
