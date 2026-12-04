@@ -274,6 +274,13 @@ export const GalleryView: React.FC<FlowProps> = ({ onNavigate, onSelectTemplate,
         </div>
       </div>
 
+      {/* Selected theme message */}
+      {activeCategory !== 'All' && THEME_PREVIEW_DESCRIPTIONS[activeCategory] && (
+        <p className="text-sm font-normal text-[#634B6F] -mt-4 mb-6 leading-relaxed max-w-2xl">
+          {THEME_PREVIEW_DESCRIPTIONS[activeCategory]}
+        </p>
+      )}
+
       {/* Masonry Layout for dynamic aspect ratios */}
       <div className="columns-1 sm:columns-2 lg:columns-4 gap-6">
         {filteredTemplates.map(template => {

@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import { Button, PageHeader, Input, AddressFields, NoticeModal } from '../components/SharedUI';
 import { ViewState, UserProfile, StoreInfo, Template } from '../types';
 import { Plus, Image as ImageIcon, Clock, MoreVertical, Download, Heart, Trash2, Edit2, UploadCloud, AlertTriangle, CheckCircle2, X, Loader2, Check, Eye, Sparkles, ChevronDown, ArrowRight } from 'lucide-react';
-import { ASPECT_RATIOS, MAX_CREATIVES_PER_SESSION, CATEGORIES, CATEGORY_BADGE_STYLES, MEDIA_GROUPS, getRatioDisplayLabel } from '../constants';
+import { ASPECT_RATIOS, MAX_CREATIVES_PER_SESSION, CATEGORIES, CATEGORY_BADGE_STYLES, THEME_PREVIEW_DESCRIPTIONS, MEDIA_GROUPS, getRatioDisplayLabel } from '../constants';
 
 interface DashboardProps {
   user: UserProfile;
@@ -139,11 +139,18 @@ export const DashboardView: React.FC<DashboardProps> = ({ user, onNavigate, onEd
           </div>
 
           <div>
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl font-semibold text-black">
-                Your Recent Campaigns {filterLabel && <span className="text-[#704287] font-medium text-lg ml-2">({filterLabel})</span>}
-              </h2>
-              <div className="flex items-center gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between mb-6 gap-3">
+              <div>
+                <h2 className="text-xl font-semibold text-black">
+                  Your Recent Campaigns
+                </h2>
+                {activeFilter && THEME_PREVIEW_DESCRIPTIONS[activeFilter] && (
+                  <p className="text-sm font-normal text-[#634B6F] mt-1 leading-relaxed max-w-2xl">
+                    {THEME_PREVIEW_DESCRIPTIONS[activeFilter]}
+                  </p>
+                )}
+              </div>
+              <div className="flex items-center gap-3 flex-shrink-0">
                 {filterLabel && (
                   <button onClick={() => { setActiveFilter(null); setSizeFilter('All'); }} className="bh-link text-sm font-medium text-[#704287] hover:text-[#381F49]">
                     Clear Filter
