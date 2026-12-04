@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Button, Input, PageHeader, NoticeModal, useInViewOnce, RevealItem } from '../components/SharedUI';
-import { LegalModal } from './MiscViews';
+import { LegalModal, LegalDocType } from './MiscViews';
 import { ViewState, UserProfile, StoreInfo } from '../types';
 import { RETURNING_USER_STORES, DEMO_ACCOUNTS, DEMO_OTP } from '../constants';
 import { Store, Image as ImageIcon, MapPin, Phone, CheckCircle2, UploadCloud, AlertTriangle, X, Loader2, Plus, Trash2, Mail, Send, ArrowRight } from 'lucide-react';
@@ -510,9 +510,11 @@ export const RegisterView: React.FC<AuthProps> = ({ onNavigate, onSetAuthMode })
   const [storeName, setStoreName] = useState('');
   const [storeAddress, setStoreAddress] = useState('');
   const [storeContactNumber, setStoreContactNumber] = useState('');
-  const [agreedTerms, setAgreedTerms] = useState(false);
+  const [agreedGoldifyTerms, setAgreedGoldifyTerms] = useState(false);
+  const [agreedGeneralTerms, setAgreedGeneralTerms] = useState(false);
   const [showGstPopup, setShowGstPopup] = useState(false);
-  const [showLegalModal, setShowLegalModal] = useState(false);
+  const [showGoldifyConsentModal, setShowGoldifyConsentModal] = useState(false);
+  const [readOnlyLegalDoc, setReadOnlyLegalDoc] = useState<LegalDocType | null>(null);
 
   // Standard 15-character GSTIN format: 2-digit state code + PAN + entity no. + 'Z' + checksum
   const GSTIN_PATTERN = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/;
@@ -523,7 +525,7 @@ export const RegisterView: React.FC<AuthProps> = ({ onNavigate, onSetAuthMode })
     setStoreName('');
     setStoreAddress('');
     setStoreContactNumber('');
-    setAgreedTerms(false);
+    setAgreedGoldifyTerms(false);
   };
 
   // Mock GSTIN verification — confirms the registrant is an actual business and auto-populates non-editable store details
@@ -541,16 +543,17 @@ export const RegisterView: React.FC<AuthProps> = ({ onNavigate, onSetAuthMode })
     }, 1500);
   };
 
-  const handleTermsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  // Checkbox 1 ONLY triggers the scroll-to-accept popup (after GST verification)
+  const handleGoldifyTermsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.checked) {
       if (gstStatus !== 'verified') {
         setShowGstPopup(true);
         return;
       }
-      setShowLegalModal(true);
+      setShowGoldifyConsentModal(true);
       return;
     }
-    setAgreedTerms(false);
+    setAgreedGoldifyTerms(false);
   };
 
   const handleGstPopupAction = () => {
@@ -567,12 +570,12 @@ export const RegisterView: React.FC<AuthProps> = ({ onNavigate, onSetAuthMode })
   };
 
   const handleContinue = () => {
-    if (!email || !firstName || !lastName || gstStatus !== 'verified' || !storeName || !storeAddress || !storeContactNumber || !agreedTerms) return;
+    if (!email || !firstName || !lastName || gstStatus !== 'verified' || !storeName || !storeAddress || !storeContactNumber || !agreedGoldifyTerms || !agreedGeneralTerms) return;
     onSetAuthMode?.('new');
     onNavigate('otp');
   };
 
-  const isFormValid = Boolean(email && firstName && lastName && gstStatus === 'verified' && storeName && storeAddress && storeContactNumber && agreedTerms);
+  const isFormValid = Boolean(email && firstName && lastName && gstStatus === 'verified' && storeName && storeAddress && storeContactNumber && agreedGoldifyTerms && agreedGeneralTerms);
 
   return (
     <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-12 sm:px-6 lg:px-8 bg-white">
@@ -674,32 +677,66 @@ export const RegisterView: React.FC<AuthProps> = ({ onNavigate, onSetAuthMode })
             </div>
           </div>
 
-          <div className="flex items-center">
-            <input
-              id="terms"
-              name="terms"
-              type="checkbox"
-              checked={agreedTerms}
-              onChange={handleTermsChange}
-              required
-              className="h-4 w-4 text-[#381F49] focus:ring-[#704287] border-[#634B6F]/50 rounded cursor-pointer"
-            />
-            <label htmlFor="terms" className="ml-2 block text-sm font-normal text-black">
-              I agree to the{' '}
-              <button
-                type="button"
-                onClick={() => {
-                  if (gstStatus !== 'verified') {
-                    setShowGstPopup(true);
-                  } else {
-                    setShowLegalModal(true);
-                  }
-                }}
-                className="bh-link text-[#704287] hover:text-[#381F49] font-medium"
-              >
-                Terms &amp; Privacy Policy
-              </button>
-            </label>
+          <div className="space-y-3">
+            {/* Checkbox 1 — triggers scroll-to-accept consent popup */}
+            <div className="flex items-start">
+              <input
+                id="goldify-terms"
+                name="goldify-terms"
+                type="checkbox"
+                checked={agreedGoldifyTerms}
+                onChange={handleGoldifyTermsChange}
+                required
+                className="h-4 w-4 mt-0.5 text-[#381F49] focus:ring-[#704287] border-[#634B6F]/50 rounded cursor-pointer shrink-0"
+              />
+              <label htmlFor="goldify-terms" className="ml-2.5 block text-sm font-normal text-black leading-snug">
+                I agree to the{' '}
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (gstStatus !== 'verified') {
+                      setShowGstPopup(true);
+                    } else {
+                      setShowGoldifyConsentModal(true);
+                    }
+                  }}
+                  className="text-[#704287] hover:text-[#381F49] underline underline-offset-2 font-medium transition-colors"
+                >
+                  Goldify Terms &amp; Conditions
+                </button>
+              </label>
+            </div>
+
+            {/* Checkbox 2 — direct checkbox toggle, no forced popup */}
+            <div className="flex items-start">
+              <input
+                id="general-terms"
+                name="general-terms"
+                type="checkbox"
+                checked={agreedGeneralTerms}
+                onChange={(e) => setAgreedGeneralTerms(e.target.checked)}
+                required
+                className="h-4 w-4 mt-0.5 text-[#381F49] focus:ring-[#704287] border-[#634B6F]/50 rounded cursor-pointer shrink-0"
+              />
+              <label htmlFor="general-terms" className="ml-2.5 block text-sm font-normal text-black leading-snug">
+                I agree to the{' '}
+                <button
+                  type="button"
+                  onClick={() => setReadOnlyLegalDoc('terms')}
+                  className="text-[#704287] hover:text-[#381F49] underline underline-offset-2 font-medium transition-colors"
+                >
+                  Terms &amp; Conditions
+                </button>{' '}
+                and{' '}
+                <button
+                  type="button"
+                  onClick={() => setReadOnlyLegalDoc('privacy')}
+                  className="text-[#704287] hover:text-[#381F49] underline underline-offset-2 font-medium transition-colors"
+                >
+                  Privacy Policy.
+                </button>
+              </label>
+            </div>
           </div>
 
           <p className="text-xs font-light text-[#634B6F]">* Mandatory fields</p>
@@ -720,18 +757,27 @@ export const RegisterView: React.FC<AuthProps> = ({ onNavigate, onSetAuthMode })
       {showGstPopup && (
         <NoticeModal
           title="GST Verification Required"
-          message="Please verify your GST number before agreeing to the Terms & Privacy Policy."
+          message="Please verify your GST number before agreeing to the Goldify Terms & Conditions."
           actionLabel="Verify GST"
           onAction={handleGstPopupAction}
           onClose={() => setShowGstPopup(false)}
         />
       )}
 
-      {showLegalModal && (
+      {showGoldifyConsentModal && (
         <LegalModal
+          doc="goldify_terms"
           requireConsent={true}
-          onAccept={() => setAgreedTerms(true)}
-          onClose={() => setShowLegalModal(false)}
+          onAccept={() => setAgreedGoldifyTerms(true)}
+          onClose={() => setShowGoldifyConsentModal(false)}
+        />
+      )}
+
+      {readOnlyLegalDoc && (
+        <LegalModal
+          doc={readOnlyLegalDoc}
+          requireConsent={false}
+          onClose={() => setReadOnlyLegalDoc(null)}
         />
       )}
     </div>

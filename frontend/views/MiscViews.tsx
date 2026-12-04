@@ -67,11 +67,33 @@ export const FaqView: React.FC<MiscViewProps> = ({ onBack }) => {
   );
 };
 
-const CombinedLegalContent: React.FC = () => (
+export type LegalDocType = 'terms_of_use' | 'terms' | 'goldify_terms' | 'privacy';
+
+const LEGAL_DOC_TITLES: Record<LegalDocType, string> = {
+  terms_of_use: 'Terms of Use',
+  terms: 'Terms and Conditions',
+  goldify_terms: 'Goldify Terms & Conditions',
+  privacy: 'Privacy Policy',
+};
+
+const TermsOfUseContent: React.FC = () => (
   <>
     <p className="text-xs font-light text-[#634B6F]">Last updated: October 2023</p>
 
-    <h4 className="text-base font-semibold text-[#381F49] mt-4 mb-2">Terms &amp; Conditions</h4>
+    <h5 className="text-black font-semibold mt-4 mb-1.5">1. Acceptance of Terms of Use</h5>
+    <p className="font-normal">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie vehicula. Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor. Ut in nulla enim. Phasellus molestie magna non est bibendum non venenatis nisl tempor.</p>
+
+    <h5 className="text-black font-semibold mt-4 mb-1.5">2. Permitted Platform Use</h5>
+    <p className="font-normal">Mauris ipsum. Nulla metus metus, ullamcorper vel, tincidunt sed, euismod in, nibh. Quisque volutpat condimentum velit. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nam nec ante. Sed lacinia, urna non tincidunt mattis, tortor neque adipiscing diam, a cursus ipsum ante quis turpis.</p>
+
+    <h5 className="text-black font-semibold mt-4 mb-1.5">3. Intellectual Property &amp; Assets</h5>
+    <p className="font-normal">Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci. Aenean nec lorem. In porttitor. Donec laoreet nonummy augue. Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc.</p>
+  </>
+);
+
+const TermsConditionsContent: React.FC = () => (
+  <>
+    <p className="text-xs font-light text-[#634B6F]">Last updated: October 2023</p>
 
     <h5 className="text-black font-semibold mt-4 mb-1.5">1. Acceptance of Terms</h5>
     <p className="font-normal">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie vehicula. Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor. Ut in nulla enim. Phasellus molestie magna non est bibendum non venenatis nisl tempor. Suspendisse dictum feugiat nisl ut dapibus.</p>
@@ -82,9 +104,14 @@ const CombinedLegalContent: React.FC = () => (
     <h5 className="text-black font-semibold mt-4 mb-1.5">3. Disclaimer</h5>
     <p className="font-normal">Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci. Aenean nec lorem. In porttitor. Donec laoreet nonummy augue. Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc.</p>
 
-    <div className="border-t border-[#E6E9ED] my-6" />
+    <h5 className="text-black font-semibold mt-4 mb-1.5">4. Business &amp; Jewellery Compliance</h5>
+    <p className="font-normal">Only verified gold jewellery retailers may generate and publish promotional campaigns through Goldify. All uploaded brand assets and jewellery photography must adhere to platform content guidelines.</p>
+  </>
+);
 
-    <h4 className="text-base font-semibold text-[#381F49] mb-2">Privacy Policy</h4>
+const PrivacyPolicyContent: React.FC = () => (
+  <>
+    <p className="text-xs font-light text-[#634B6F]">Last updated: October 2023</p>
 
     <h5 className="text-black font-semibold mt-4 mb-1.5">1. Information We Collect</h5>
     <p className="font-normal">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie vehicula. Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor. Ut in nulla enim. Phasellus molestie magna non est bibendum non venenatis nisl tempor.</p>
@@ -97,35 +124,74 @@ const CombinedLegalContent: React.FC = () => (
   </>
 );
 
+const renderLegalBody = (doc: LegalDocType) => {
+  switch (doc) {
+    case 'terms_of_use':
+      return <TermsOfUseContent />;
+    case 'privacy':
+      return <PrivacyPolicyContent />;
+    case 'goldify_terms':
+    case 'terms':
+    default:
+      return <TermsConditionsContent />;
+  }
+};
+
+export const TermsOfUseView: React.FC<MiscViewProps> = ({ onBack }) => {
+  return (
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <PageHeader title="Terms of Use" onBack={onBack} />
+
+      <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-[#E6E9ED] text-sm sm:text-base font-normal leading-relaxed text-[#634B6F]">
+        <TermsOfUseContent />
+      </div>
+    </div>
+  );
+};
+
 export const TermsView: React.FC<MiscViewProps> = ({ onBack }) => {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-      <PageHeader title="Terms & Privacy Policy" onBack={onBack} />
-      
+      <PageHeader title="Terms and Conditions" onBack={onBack} />
+
       <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-[#E6E9ED] text-sm sm:text-base font-normal leading-relaxed text-[#634B6F]">
-        <CombinedLegalContent />
+        <TermsConditionsContent />
       </div>
     </div>
   );
 };
 
 export const PrivacyView: React.FC<MiscViewProps> = ({ onBack }) => {
-  return <TermsView onBack={onBack} />;
+  return (
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <PageHeader title="Privacy Policy" onBack={onBack} />
+
+      <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-[#E6E9ED] text-sm sm:text-base font-normal leading-relaxed text-[#634B6F]">
+        <PrivacyPolicyContent />
+      </div>
+    </div>
+  );
 };
 
 export interface LegalModalProps {
+  doc?: LegalDocType;
   onClose: () => void;
   requireConsent?: boolean;
   onAccept?: () => void;
 }
 
 export const LegalModal: React.FC<LegalModalProps> = ({
+  doc = 'terms',
   onClose,
   requireConsent = false,
   onAccept,
 }) => {
   const [hasScrolledToBottom, setHasScrolledToBottom] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setHasScrolledToBottom(false);
+  }, [doc, requireConsent]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -147,7 +213,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
     };
     const frame = requestAnimationFrame(checkScrollable);
     return () => cancelAnimationFrame(frame);
-  }, [requireConsent]);
+  }, [doc, requireConsent]);
 
   const handleScroll = () => {
     const el = scrollContainerRef.current;
@@ -172,7 +238,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
         {/* Header — Goldify Plum 900 band with Gold seam */}
         <div className="px-6 py-4 bg-[#381F49] border-b-2 border-[#F2BE42]/70 flex justify-between items-center shrink-0">
           <h3 id="legal-modal-title" className="font-semibold text-white text-lg">
-            Terms &amp; Privacy Policy
+            {LEGAL_DOC_TITLES[doc]}
           </h3>
           <button
             type="button"
@@ -184,13 +250,13 @@ export const LegalModal: React.FC<LegalModalProps> = ({
           </button>
         </div>
 
-        {/* Single Combined Scrollable Content */}
+        {/* Scrollable Legal Document Body */}
         <div
           ref={scrollContainerRef}
           onScroll={handleScroll}
           className="px-6 py-5 overflow-y-auto max-h-72 sm:max-h-80 text-sm font-normal text-[#634B6F] leading-relaxed"
         >
-          <CombinedLegalContent />
+          {renderLegalBody(doc)}
         </div>
 
         {/* Footer */}

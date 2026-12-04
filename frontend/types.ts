@@ -11,6 +11,7 @@ export type ViewState =
   | 'download'
   | 'store_management'
   | 'faq'
+  | 'terms_of_use'
   | 'terms'
   | 'privacy';
 
