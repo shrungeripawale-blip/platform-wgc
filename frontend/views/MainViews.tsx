@@ -14,14 +14,14 @@ interface DashboardProps {
 export const DashboardView: React.FC<DashboardProps> = ({ user, onNavigate, onEditCampaign }) => {
   // Mock saved campaigns with official Base Creatives (first-time users start with none)
   const [savedCampaigns, setSavedCampaigns] = useState(user.isNewUser ? [] : [
-    { id: 'c1', name: 'Diwali Special', date: 'Oct 24, 2023', thumbnail: '/creatives/full-page-diwali.jpg', category: 'Festive Togetherness', templateId: 't1', ratioId: '610x794', ratioClass: 'aspect-[610/794]' },
-    { id: 'c2', name: 'Wedding Collection', date: 'Oct 22, 2023', thumbnail: '/creatives/half-page-wedding.jpg', category: 'Wedding & Bridal Moment', templateId: 't2', ratioId: '936x709', ratioClass: 'aspect-[936/709]' },
-    { id: 'c3', name: 'Concert Tickets', date: 'Oct 15, 2023', thumbnail: '/creatives/social-media-concert.jpg', category: 'Concert & Live Event', templateId: 't3', ratioId: '621x621', ratioClass: 'aspect-square' },
-    { id: 'c4', name: 'Office Supplies', date: 'Oct 10, 2023', thumbnail: '/creatives/poster-office.jpg', category: 'Corporate Professional', templateId: 't4', ratioId: '610x794', ratioClass: 'aspect-[610/794]' },
-    { id: 'c5', name: 'Diwali Gifts', date: 'Oct 05, 2023', thumbnail: '/creatives/social-media-diwali.jpg', category: 'Festive Togetherness', templateId: 't5', ratioId: '621x621', ratioClass: 'aspect-square' },
-    { id: 'c6', name: 'Wedding Decor', date: 'Oct 01, 2023', thumbnail: '/creatives/half-page-wedding.jpg', category: 'Wedding & Bridal Moment', templateId: 't6', ratioId: '936x709', ratioClass: 'aspect-[936/709]' },
-    { id: 'c7', name: 'Music Festival', date: 'Sep 28, 2023', thumbnail: '/creatives/full-page-concert.jpg', category: 'Concert & Live Event', templateId: 't7', ratioId: '610x794', ratioClass: 'aspect-[610/794]' },
-    { id: 'c8', name: 'Corporate Event', date: 'Sep 25, 2023', thumbnail: '/creatives/half-page-office.jpg', category: 'Corporate Professional', templateId: 't8', ratioId: '936x709', ratioClass: 'aspect-[936/709]' },
+    { id: 'c1', name: 'Festive Gold Showcase', date: 'Oct 24, 2023', thumbnail: '/creatives/full-page-diwali.jpg', category: 'Festive Togetherness', templateId: 't1', ratioId: '610x794', ratioClass: 'aspect-[610/794]' },
+    { id: 'c2', name: 'Bridal Gold Collection', date: 'Oct 22, 2023', thumbnail: '/creatives/half-page-wedding.jpg', category: 'Wedding & Bridal Moment', templateId: 't2', ratioId: '936x709', ratioClass: 'aspect-[936/709]' },
+    { id: 'c3', name: 'Live Evening Glamour', date: 'Oct 15, 2023', thumbnail: '/creatives/social-media-concert.jpg', category: 'Concert & Live Event', templateId: 't3', ratioId: '621x621', ratioClass: 'aspect-square' },
+    { id: 'c4', name: 'Career Milestone Poster', date: 'Oct 10, 2023', thumbnail: '/creatives/poster-office.jpg', category: 'Corporate Professional', templateId: 't4', ratioId: '610x794', ratioClass: 'aspect-[610/794]' },
+    { id: 'c5', name: 'Birthday Gold Keepsake', date: 'Oct 05, 2023', thumbnail: '/creatives/social-media-diwali.jpg', category: 'Birthday Celebration', templateId: 't9', ratioId: '621x621', ratioClass: 'aspect-square' },
+    { id: 'c6', name: 'Father-Daughter Cherished Edit', date: 'Oct 01, 2023', thumbnail: '/creatives/half-page-wedding.jpg', category: 'Father-Daughter Bond', templateId: 't6', ratioId: '936x709', ratioClass: 'aspect-[936/709]' },
+    { id: 'c7', name: 'Sibling Celebration Edit', date: 'Sep 28, 2023', thumbnail: '/creatives/half-page-concert.jpg', category: 'Sibling Bond', templateId: 't11', ratioId: '936x709', ratioClass: 'aspect-[936/709]' },
+    { id: 'c8', name: 'Young Achiever Spotlight', date: 'Sep 25, 2023', thumbnail: '/creatives/social-media-office.jpg', category: 'Young Achiever', templateId: 't12', ratioId: '621x621', ratioClass: 'aspect-square' },
   ]);
   const hasNoCreatives = savedCampaigns.length === 0;
   const [showSelectLimit, setShowSelectLimit] = useState(false);
