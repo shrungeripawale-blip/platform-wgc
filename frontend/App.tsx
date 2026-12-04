@@ -5,7 +5,7 @@ import { LandingView, RegisterView, LoginView, OTPView } from './views/AuthViews
 import { ProfileView } from './views/MainViews';
 import { DashboardView, StoreManagementView } from './views/MainViews';
 import { GalleryView, EditorView, GeneratingView, DownloadView } from './views/CampaignViews';
-import { TermsOfUseView, TermsView, PrivacyView, FaqView, LegalModal, LegalDocType } from './views/MiscViews';
+import { TermsOfUseView, TermsView, PrivacyView, FaqView } from './views/MiscViews';
 import { MOCK_TEMPLATES, ASPECT_RATIOS } from './constants';
 
 const initialState: AppState = {
@@ -48,7 +48,7 @@ function appReducer(state: AppState, action: Action): AppState {
 }
 
 /* Grounded Plum 900 Goldify Footer with a single quiet 4-strand bottom-right calligraphic gold ribbon */
-const LandingFooter: React.FC<{ onNavigate: (view: ViewState) => void; onOpenLegal: (doc: LegalDocType) => void }> = ({ onNavigate, onOpenLegal }) => {
+const LandingFooter: React.FC<{ onNavigate: (view: ViewState) => void }> = ({ onNavigate }) => {
   const footerReveal = useInViewOnce<HTMLElement>(false, '0px 0px -6% 0px');
 
   return (
@@ -167,21 +167,21 @@ const LandingFooter: React.FC<{ onNavigate: (view: ViewState) => void; onOpenLeg
             </button>
             <button
               type="button"
-              onClick={() => onOpenLegal('terms_of_use')}
+              onClick={() => onNavigate('terms_of_use')}
               className="bh-link text-[#E5A9FF] hover:text-[#F2BE42] transition-colors"
             >
               Terms of Use
             </button>
             <button
               type="button"
-              onClick={() => onOpenLegal('terms')}
+              onClick={() => onNavigate('terms')}
               className="bh-link text-[#E5A9FF] hover:text-[#F2BE42] transition-colors"
             >
               Terms and Conditions
             </button>
             <button
               type="button"
-              onClick={() => onOpenLegal('privacy')}
+              onClick={() => onNavigate('privacy')}
               className="bh-link text-[#E5A9FF] hover:text-[#F2BE42] transition-colors"
             >
               Privacy Policy
@@ -198,7 +198,6 @@ const LandingFooter: React.FC<{ onNavigate: (view: ViewState) => void; onOpenLeg
 
 export default function App() {
   const [state, dispatch] = useReducer(appReducer, initialState);
-  const [activeLegalDoc, setActiveLegalDoc] = useState<LegalDocType | null>(null);
   const [showCookieBanner, setShowCookieBanner] = useState(true);
 
   // Helper functions to pass to views
@@ -297,18 +296,16 @@ export default function App() {
       
       {/* Grounded Plum 900 Goldify Brand Footer for Landing */}
       {state.currentView === 'landing' && (
-        <LandingFooter onNavigate={navigate} onOpenLegal={(doc) => setActiveLegalDoc(doc)} />
+        <LandingFooter onNavigate={navigate} />
       )}
 
       {showCookieBanner && (
         <CookieBanner
           onAccept={() => setShowCookieBanner(false)}
           onReject={() => setShowCookieBanner(false)}
-          onOpenLegal={() => setActiveLegalDoc('privacy')}
+          onOpenLegal={() => navigate('privacy')}
         />
       )}
-
-      {activeLegalDoc && <LegalModal doc={activeLegalDoc} onClose={() => setActiveLegalDoc(null)} />}
     </div>
   );
 }
