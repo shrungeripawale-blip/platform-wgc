@@ -275,7 +275,7 @@ export const ShareBand: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         <p className="text-lg sm:text-xl font-semibold text-black text-center sm:text-left">
           <span className="bh-line-mask">
-            <span className="bh-line-inner">Loving the experience? Tell a friend</span>
+            <span className="bh-line-inner">Loving the platform? Tell a fellow retailer</span>
           </span>
         </p>
         <div className="bh-fade-up bh-d2 w-full sm:w-auto">

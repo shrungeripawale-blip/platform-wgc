@@ -4,7 +4,7 @@ export const MOCK_TEMPLATES: Template[] = [
   {
     id: 't1',
     name: 'Diwali Mega Sale',
-    category: 'Diwali',
+    category: 'Festive Togetherness',
     thumbnail: '/creatives/full-page-diwali.jpg',
     ratioId: '610x794',
     ratioClass: 'aspect-[610/794]',
@@ -18,7 +18,7 @@ export const MOCK_TEMPLATES: Template[] = [
   {
     id: 't2',
     name: 'Wedding Collection',
-    category: 'Wedding',
+    category: 'Wedding & Bridal Moment',
     thumbnail: '/creatives/half-page-wedding.jpg',
     ratioId: '936x709',
     ratioClass: 'aspect-[936/709]',
@@ -32,7 +32,7 @@ export const MOCK_TEMPLATES: Template[] = [
   {
     id: 't3',
     name: 'Concert Tickets',
-    category: 'Concert',
+    category: 'Concert & Live Event',
     thumbnail: '/creatives/social-media-concert.jpg',
     ratioId: '621x621',
     ratioClass: 'aspect-square',
@@ -46,7 +46,7 @@ export const MOCK_TEMPLATES: Template[] = [
   {
     id: 't4',
     name: 'Office Supplies',
-    category: 'Office',
+    category: 'Corporate Professional',
     thumbnail: '/creatives/poster-office.jpg',
     ratioId: '610x794',
     ratioClass: 'aspect-[610/794]',
@@ -60,7 +60,7 @@ export const MOCK_TEMPLATES: Template[] = [
   {
     id: 't5',
     name: 'Diwali Gifts',
-    category: 'Diwali',
+    category: 'Festive Togetherness',
     thumbnail: '/creatives/social-media-diwali.jpg',
     ratioId: '621x621',
     ratioClass: 'aspect-square',
@@ -74,7 +74,7 @@ export const MOCK_TEMPLATES: Template[] = [
   {
     id: 't6',
     name: 'Wedding Decor',
-    category: 'Wedding',
+    category: 'Wedding & Bridal Moment',
     thumbnail: '/creatives/half-page-wedding.jpg',
     ratioId: '936x709',
     ratioClass: 'aspect-[936/709]',
@@ -88,7 +88,7 @@ export const MOCK_TEMPLATES: Template[] = [
   {
     id: 't7',
     name: 'Music Festival',
-    category: 'Concert',
+    category: 'Concert & Live Event',
     thumbnail: '/creatives/full-page-concert.jpg',
     ratioId: '610x794',
     ratioClass: 'aspect-[610/794]',
@@ -102,7 +102,7 @@ export const MOCK_TEMPLATES: Template[] = [
   {
     id: 't8',
     name: 'Corporate Event',
-    category: 'Office',
+    category: 'Corporate Professional',
     thumbnail: '/creatives/half-page-office.jpg',
     ratioId: '936x709',
     ratioClass: 'aspect-[936/709]',
@@ -116,7 +116,7 @@ export const MOCK_TEMPLATES: Template[] = [
   {
     id: 't9',
     name: 'Diwali Sweets',
-    category: 'Diwali',
+    category: 'Festive Togetherness',
     thumbnail: '/creatives/social-media-diwali.jpg',
     ratioId: '621x621',
     ratioClass: 'aspect-square',
@@ -130,7 +130,7 @@ export const MOCK_TEMPLATES: Template[] = [
   {
     id: 't10',
     name: 'Bridal Wear',
-    category: 'Wedding',
+    category: 'Wedding & Bridal Moment',
     thumbnail: '/creatives/full-page-wedding.jpg',
     ratioId: '610x794',
     ratioClass: 'aspect-[610/794]',
@@ -144,7 +144,7 @@ export const MOCK_TEMPLATES: Template[] = [
   {
     id: 't11',
     name: 'Rock Concert',
-    category: 'Concert',
+    category: 'Concert & Live Event',
     thumbnail: '/creatives/half-page-concert.jpg',
     ratioId: '936x709',
     ratioClass: 'aspect-[936/709]',
@@ -158,7 +158,7 @@ export const MOCK_TEMPLATES: Template[] = [
   {
     id: 't12',
     name: 'Office Furniture',
-    category: 'Office',
+    category: 'Corporate Professional',
     thumbnail: '/creatives/social-media-office.jpg',
     ratioId: '621x621',
     ratioClass: 'aspect-square',
@@ -172,7 +172,7 @@ export const MOCK_TEMPLATES: Template[] = [
   {
     id: 't13',
     name: 'Diwali Crackers',
-    category: 'Diwali',
+    category: 'Festive Togetherness',
     thumbnail: '/creatives/poster-diwali.jpg',
     ratioId: '610x794',
     ratioClass: 'aspect-[610/794]',
@@ -186,7 +186,7 @@ export const MOCK_TEMPLATES: Template[] = [
   {
     id: 't14',
     name: 'Wedding Photography',
-    category: 'Wedding',
+    category: 'Wedding & Bridal Moment',
     thumbnail: '/creatives/half-page-wedding.jpg',
     ratioId: '936x709',
     ratioClass: 'aspect-[936/709]',
@@ -200,7 +200,7 @@ export const MOCK_TEMPLATES: Template[] = [
   {
     id: 't15',
     name: 'Festive Quarter Page',
-    category: 'Diwali',
+    category: 'Festive Togetherness',
     thumbnail: '/creatives/full-page-diwali.jpg',
     ratioId: '468x709',
     ratioClass: 'aspect-[468/709]',
@@ -210,7 +210,7 @@ export const MOCK_TEMPLATES: Template[] = [
   {
     id: 't16',
     name: 'Bridal Standee',
-    category: 'Wedding',
+    category: 'Wedding & Bridal Moment',
     thumbnail: '/creatives/poster-wedding.jpg',
     ratioId: 'standee-10800x21600',
     ratioClass: 'aspect-[1/2]',
@@ -220,7 +220,7 @@ export const MOCK_TEMPLATES: Template[] = [
   {
     id: 't17',
     name: 'In-Store Poster',
-    category: 'Concert',
+    category: 'Concert & Live Event',
     thumbnail: '/creatives/half-page-concert.jpg',
     ratioId: 'poster-5700x4200',
     ratioClass: 'aspect-[19/14]',
@@ -230,7 +230,7 @@ export const MOCK_TEMPLATES: Template[] = [
   {
     id: 't18',
     name: 'Highway Billboard',
-    category: 'Office',
+    category: 'Corporate Professional',
     thumbnail: '/creatives/half-page-office.jpg',
     ratioId: 'outdoor-2x1',
     ratioClass: 'aspect-[2/1]',
@@ -240,7 +240,7 @@ export const MOCK_TEMPLATES: Template[] = [
   {
     id: 't19',
     name: 'Festive Outdoor Square',
-    category: 'Diwali',
+    category: 'Festive Togetherness',
     thumbnail: '/creatives/social-media-diwali.jpg',
     ratioId: 'outdoor-1x1',
     ratioClass: 'aspect-square',
@@ -250,7 +250,7 @@ export const MOCK_TEMPLATES: Template[] = [
   {
     id: 't20',
     name: 'Bridal Outdoor Vertical',
-    category: 'Wedding',
+    category: 'Wedding & Bridal Moment',
     thumbnail: '/creatives/full-page-wedding.jpg',
     ratioId: 'outdoor-1x2',
     ratioClass: 'aspect-[1/2]',
@@ -259,14 +259,40 @@ export const MOCK_TEMPLATES: Template[] = [
   }
 ];
 
-export const CATEGORIES = ['All', 'Diwali', 'Concert', 'Wedding', 'Office', 'Option 5', 'Option 6', 'Option 7', 'Option 8'];
+export const CATEGORIES = [
+  'All',
+  'Wedding & Bridal Moment',
+  'Festive Togetherness',
+  'Concert & Live Event',
+  'Corporate Professional',
+  'Birthday Celebration',
+  'Sibling Bond',
+  'Young Achiever',
+  'Father-Daughter Bond',
+];
 
 // Goldify sparing Category Accents (Sky #8BD6FF, Mint #40DDB1, Teal #00323C, Navy #001E46) — high-contrast pills on white
 export const CATEGORY_BADGE_STYLES: Record<string, string> = {
-  Wedding: 'bg-[#001E46]/10 text-[#001E46] border border-[#001E46]/20',
-  Diwali: 'bg-[#00323C]/10 text-[#00323C] border border-[#00323C]/20',
-  Concert: 'bg-[#40DDB1]/20 text-[#00323C] border border-[#40DDB1]/50',
-  Office: 'bg-[#8BD6FF]/25 text-[#001E46] border border-[#8BD6FF]/60',
+  'Wedding & Bridal Moment': 'bg-[#001E46]/10 text-[#001E46] border border-[#001E46]/20',
+  'Festive Togetherness': 'bg-[#00323C]/10 text-[#00323C] border border-[#00323C]/20',
+  'Concert & Live Event': 'bg-[#40DDB1]/20 text-[#00323C] border border-[#40DDB1]/50',
+  'Corporate Professional': 'bg-[#8BD6FF]/25 text-[#001E46] border border-[#8BD6FF]/60',
+  'Birthday Celebration': 'bg-[#ECE9ED] text-[#381F49] border border-[#704287]/25',
+  'Sibling Bond': 'bg-[#40DDB1]/20 text-[#00323C] border border-[#40DDB1]/50',
+  'Young Achiever': 'bg-[#8BD6FF]/25 text-[#001E46] border border-[#8BD6FF]/60',
+  'Father-Daughter Bond': 'bg-[#001E46]/10 text-[#001E46] border border-[#001E46]/20',
+};
+
+// Individual per-theme template preview descriptions (from Goldify-Portal Copy_v1.docx — Option 2)
+export const THEME_PREVIEW_DESCRIPTIONS: Record<string, string> = {
+  'Birthday Celebration': 'Celebrate birthdays and special milestones with gold. Customise this creative with your jewellery, logo and store details.',
+  'Festive Togetherness': 'Capture the joy of festive celebrations with family and loved ones. Customise this creative with your jewellery, logo and store details.',
+  'Father-Daughter Bond': 'Celebrate the special bond between a father and daughter with gold. Customise this creative with your jewellery, logo and store details.',
+  'Young Achiever': 'Celebrate personal achievements, big or small, with gold. Customise this creative with your jewellery, logo and store details.',
+  'Concert & Live Event': 'Capture the excitement of music, fun and memorable moments. Customise this creative with your jewellery, logo and store details.',
+  'Corporate Professional': 'Celebrate career milestones and professional achievements with gold. Customise this creative with your jewellery, logo and store details.',
+  'Sibling Bond': 'Celebrate the special bond and joyful moments shared between siblings. Customise this creative with your jewellery, logo and store details.',
+  'Wedding & Bridal Moment': 'Celebrate the joy of weddings and cherished moments with gold. Customise this creative with your jewellery, logo and store details.',
 };
 
 // Media formats grouped into categories (grouped size filter across gallery + dashboard).

@@ -13,18 +13,24 @@ interface AuthProps {
   onSetAuthMode?: (mode: 'new' | 'returning') => void;
 }
 
-const LANDING_FAQS = [
+const LANDING_FAQS: { q: string; a: string; bullets?: string[] }[] = [
   {
-    q: 'How do I get started?',
-    a: 'Simply click on "Choose a Template" or "Create Account" to begin your journey.',
+    q: 'Is Goldify free to use?',
+    a: 'Yes. Goldify is free for verified jewellery retailers in India.',
   },
   {
-    q: 'Is it free to use?',
-    a: 'Yes, our basic templates are completely free to use for your business.',
+    q: 'How do I register on Goldify?',
+    a: "Click 'Register Store' or 'Explore Creative Library' and follow these steps:",
+    bullets: [
+      'Enter your name and email address.',
+      "Enter your GST number (GSTIN) and click 'Verify'.",
+      'Accept the Terms & Conditions and Privacy Policy.',
+      "Click 'Send Email OTP' and enter the received code to complete registration.",
+    ],
   },
   {
-    q: 'Can I add multiple stores?',
-    a: 'Absolutely! You can manage multiple store locations and generate creatives for all of them at once.',
+    q: 'Why do I need to verify my GST number?',
+    a: 'Your GST number helps us verify that you are a registered jewellery retailer eligible to use Goldify.',
   },
 ];
 
@@ -288,16 +294,16 @@ export const LandingView: React.FC<AuthProps> = ({ onNavigate, user }) => {
         <GoldHeroSwirls drift={heroDrift} />
 
         <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl sm:text-6xl font-bold text-white tracking-tight mb-6 leading-[1.12]">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-6 leading-[1.14]">
             <span className="bh-line-mask">
-              <span className="bh-line-inner">Lorem ipsum dolor sit amet</span>
+              <span className="bh-line-inner">Customise &lsquo;Moment is Gold&rsquo;</span>
             </span>
             <span className="bh-line-mask">
-              <span className="bh-line-inner bh-d1 text-[#F2BE42] font-bold">consectetur.</span>
+              <span className="bh-line-inner bh-d1 text-[#F2BE42] font-bold">creatives with your own brand.</span>
             </span>
           </h1>
-          <p className="bh-fade-up bh-d2 text-lg sm:text-xl font-normal text-white/85 mb-10 max-w-2xl mx-auto">
-            Choose a template, add your store details once, and generate professional marketing materials for all your social channels instantly.
+          <p className="bh-fade-up bh-d2 text-lg sm:text-xl font-normal text-white/85 mb-10 max-w-3xl mx-auto leading-relaxed">
+            The &lsquo;Moment is Gold&rsquo; campaign celebrates life&apos;s big and small moments with gold jewellery. Make the campaign your own by adding your jewellery and store details. Download ready-to-use creatives for print, outdoor, social media and in-store collaterals.
           </p>
           <div className="bh-fade-up bh-d3 flex flex-col items-center space-y-4">
             <Button
@@ -306,7 +312,7 @@ export const LandingView: React.FC<AuthProps> = ({ onNavigate, user }) => {
               onClick={() => onNavigate(user ? 'gallery' : 'login')}
               className="group w-full sm:w-auto px-8"
             >
-              <span>Choose a Template</span>
+              <span>Explore Creative Library</span>
               <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-500 ease-out group-hover:translate-x-1" />
             </Button>
             {!user && (
@@ -315,7 +321,7 @@ export const LandingView: React.FC<AuthProps> = ({ onNavigate, user }) => {
                   onClick={() => onNavigate('register')}
                   className="bh-link text-[#E5A9FF] font-medium hover:text-[#F2BE42] text-sm transition-colors"
                 >
-                  Create Account
+                  Register Store
                 </button>
                 <span className="text-white/30">|</span>
                 <button
@@ -330,7 +336,7 @@ export const LandingView: React.FC<AuthProps> = ({ onNavigate, user }) => {
         </div>
       </section>
 
-      {/* About Goldify — Clean editorial 2-column split */}
+      {/* About Us — Clean editorial 2-column split */}
       <section
         ref={about.ref}
         className={`relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white ${about.inView ? 'is-inview' : ''}`}
@@ -339,24 +345,24 @@ export const LandingView: React.FC<AuthProps> = ({ onNavigate, user }) => {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
           <div className="lg:col-span-5">
             <p className="bh-fade-up text-xs font-medium tracking-wide text-[#704287] mb-3">
-              Gold the Moment
+              Moment is Gold
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold text-black leading-tight">
               <span className="bh-line-mask">
-                <span className="bh-line-inner bh-d1">About Goldify</span>
+                <span className="bh-line-inner bh-d1">About Us</span>
               </span>
             </h2>
             <div aria-hidden="true" className="bh-border-draw bh-d2 mt-5 h-px w-12 bg-[#F2BE42] origin-left" />
           </div>
           <div className="lg:col-span-7">
             <p className="bh-fade-up bh-d2 text-lg font-normal text-[#634B6F] leading-relaxed">
-              Goldify is designed specifically for small and medium businesses to effortlessly create high-quality, branded promotional content. We bridge the gap between complex design tools and the fast-paced needs of retail marketing, allowing you to focus on what you do best: running your business.
+              Goldify is an exclusive platform for gold retail jewellers to easily customise &lsquo;Moment is Gold&rsquo; campaign creatives with their own jewellery and store branding. Create ready-to-use promotional materials for different media in just a few simple steps.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Features — Plum 900 section, single top-right calligraphic gold ribbon, editorial white cards with Gold top wipe rule & Goldify 1, 2, 3 rings */}
+      {/* Key Features — Plum 900 section, single top-right calligraphic gold ribbon, editorial white cards with Gold top wipe rule & Goldify 1, 2, 3 rings */}
       <section ref={features.ref} className="relative overflow-hidden py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#381F49]">
         <div className={features.inView ? 'is-inview' : ''}>
           <GoldFeaturesRibbon />
@@ -367,7 +373,7 @@ export const LandingView: React.FC<AuthProps> = ({ onNavigate, user }) => {
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold text-white">
               <span className="bh-line-mask">
-                <span className="bh-line-inner bh-d1">Features</span>
+                <span className="bh-line-inner bh-d1">Key Features</span>
               </span>
             </h2>
             <div aria-hidden="true" className="bh-border-draw bh-d2 mx-auto mt-4 h-px w-14 bg-[#F2BE42]/75" />
@@ -380,20 +386,20 @@ export const LandingView: React.FC<AuthProps> = ({ onNavigate, user }) => {
               {
                 num: '1',
                 stagger: 'bh-card-d1',
-                title: 'Lightning Fast',
-                desc: 'Generate campaigns in seconds. No more waiting for designers or struggling with complex software.',
+                title: 'Print-Ready Creatives',
+                desc: 'Download high-quality creatives for newspaper advertisements and in-store collaterals, ready for printing.',
               },
               {
                 num: '2',
                 stagger: 'bh-card-d2',
-                title: 'On-Brand Always',
-                desc: 'Your logo, your address, your contact info—automatically applied to every template perfectly.',
+                title: 'Creatives for Every Platform',
+                desc: 'Choose a creative and adapt it for print, outdoor, social media and other promotional formats.',
               },
               {
                 num: '3',
                 stagger: 'bh-card-d3',
-                title: 'Reliable & Secure',
-                desc: 'Your data and assets are stored securely, ensuring your business information is always protected.',
+                title: 'Your Store, Your Identity',
+                desc: 'Add your jewellery, logo and store details to create professionally designed creatives that reflect your brand.',
               },
             ].map((item) => (
               <RevealItem key={item.num} rootMargin="0px 0px -22% 0px" className="flex">
@@ -467,7 +473,16 @@ export const LandingView: React.FC<AuthProps> = ({ onNavigate, user }) => {
                     </button>
                     <div className="bh-accordion-body" data-open={isOpen ? 'true' : 'false'}>
                       <div className="bh-accordion-inner">
-                        <p className="font-normal text-[#634B6F] px-6 pb-6 -mt-1 leading-relaxed">{faq.a}</p>
+                        <div className="font-normal text-[#634B6F] px-6 pb-6 -mt-1 leading-relaxed">
+                          <p>{faq.a}</p>
+                          {faq.bullets && (
+                            <ul className="list-disc pl-5 mt-2 space-y-1">
+                              {faq.bullets.map((b) => (
+                                <li key={b}>{b}</li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </div>

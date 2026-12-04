@@ -189,7 +189,7 @@ const LandingFooter: React.FC<{ onNavigate: (view: ViewState) => void }> = ({ on
           </nav>
         </div>
         <div className="border-t border-white/10 pt-6 flex items-center justify-start">
-          <p className="text-white/70 text-sm font-light">© 2024 Goldify. All rights reserved.</p>
+          <p className="text-white/70 text-sm font-light">© 2026 Goldify. All rights reserved.</p>
         </div>
       </div>
     </footer>

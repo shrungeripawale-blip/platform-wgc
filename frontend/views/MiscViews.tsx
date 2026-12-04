@@ -42,24 +42,135 @@ export const HelpView: React.FC<MiscViewProps> = ({ onBack }) => {
   );
 };
 
-export const FaqView: React.FC<MiscViewProps> = ({ onBack }) => {
-  const faqs = [
-    { q: "How do I get started?", a: "Simply click on 'Choose a Template' or 'Create Account' to begin your journey." },
-    { q: "Is it free to use?", a: "Yes, our basic templates are completely free to use for your business." },
-    { q: "Can I add multiple stores?", a: "Absolutely! You can manage multiple store locations and generate creatives for all of them at once." },
-    { q: "What formats can I download?", a: "You can download your campaigns in PNG format for digital use or PDF format for high-quality printing." },
-    { q: "How do I change my store logo?", a: "Go to 'Store Management' from the menu, select your store, and click 'Change Logo'." },
-    { q: "Are the templates customisable?", a: "Yes, you can customise the text, offer details, and select different aspect ratios for various platforms." },
-  ];
+interface FaqItem {
+  q: string;
+  a: string;
+  bullets?: string[];
+  after?: string;
+}
 
+const FAQ_SECTIONS: { heading?: string; items: FaqItem[] }[] = [
+  {
+    items: [
+      {
+        q: 'Is Goldify free to use?',
+        a: 'Yes. Goldify is free for verified jewellery retailers in India.',
+      },
+      {
+        q: 'How do I register on Goldify?',
+        a: "Click 'Register Store' or 'Explore Creative Library' and follow these steps:",
+        bullets: [
+          'Enter your name and email address.',
+          "Enter your GST number (GSTIN) and click 'Verify'.",
+          'Accept the Terms & Conditions and Privacy Policy.',
+          "Click 'Send Email OTP' and enter the received code to complete registration.",
+        ],
+      },
+      {
+        q: 'Why do I need to verify my GST number?',
+        a: 'Your GST number helps us verify that you are a registered jewellery retailer eligible to use Goldify.',
+      },
+      {
+        q: 'How do I log in? Do I need a password?',
+        a: 'No, password is not needed. Simply enter your registered email address and the 4-digit OTP sent to your inbox.',
+        after: "If you don't receive the OTP, click 'Resend OTP' after 30 seconds.",
+      },
+      {
+        q: 'Which languages are available?',
+        a: 'Goldify is available in English and Hindi. You can switch languages using the language selector at the top of the page.',
+      },
+    ],
+  },
+  {
+    heading: 'Creating Your Campaign',
+    items: [
+      {
+        q: 'How many creatives can I customise at once?',
+        a: 'You can select and customise up to three creatives at a time.',
+      },
+      {
+        q: 'What can I customise in a creative?',
+        a: 'You can add:',
+        bullets: [
+          'Your store name and logo',
+          'Store address and contact details',
+          'Website address',
+          'Your own gold jewellery image',
+        ],
+        after: "The campaign's original design and messaging will remain unchanged.",
+      },
+      {
+        q: 'Do I need to enter my store details every time?',
+        a: "No. Save your store details once and reuse them for future campaigns. You can also manage multiple store profiles under 'My Account > Store Details'.",
+      },
+      {
+        q: 'What type of jewellery images can I upload?',
+        a: 'You can upload high-quality images of gold jewellery. Images are automatically checked to ensure they meet the campaign guidelines.',
+      },
+      {
+        q: 'Why was my jewellery image rejected?',
+        a: "Your image may have been rejected if it does not meet the campaign's gold jewellery guidelines.",
+        after: 'Please upload another suitable gold jewellery image and try again.',
+      },
+    ],
+  },
+  {
+    heading: 'Downloads & Account Management',
+    items: [
+      {
+        q: 'What formats can I download?',
+        a: 'Goldify offers two download formats:',
+        bullets: [
+          'PNG: For social media, WhatsApp and digital promotions.',
+          'PDF: High-quality, print-ready files for newspaper advertisements, outdoor, posters and showroom displays.',
+        ],
+      },
+      {
+        q: 'Can I download multiple creatives together?',
+        a: "Yes. You can download creatives individually or select 'Download All' to download them together.",
+      },
+      {
+        q: 'Can I manage multiple showroom branches?',
+        a: "Yes. You can add and manage multiple branches under 'My Account > Store Details' and choose the relevant branch when customising a creative.",
+      },
+      {
+        q: 'Where can I find my previous creatives?',
+        a: "Your previously created campaigns are available under 'Your Recent Campaigns' on your dashboard.",
+      },
+      {
+        q: 'Is my business information secure?',
+        a: 'Yes. Your business and store information is securely stored. Your GST number is used to verify your business registration.',
+      },
+    ],
+  },
+];
+
+export const FaqView: React.FC<MiscViewProps> = ({ onBack }) => {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <PageHeader title="Frequently Asked Questions" onBack={onBack} />
-      <div className="space-y-4">
-        {faqs.map((faq, i) => (
-          <div key={i} className="bg-[#ECE9ED]/60 p-6 rounded-2xl border border-[#E6E9ED]">
-            <h3 className="font-semibold text-black">{faq.q}</h3>
-            <p className="text-[#634B6F] font-normal mt-2">{faq.a}</p>
+      <div className="space-y-10">
+        {FAQ_SECTIONS.map((section, sIdx) => (
+          <div key={sIdx} className="space-y-4">
+            {section.heading && (
+              <h2 className="text-xl font-semibold text-[#381F49] pt-2">{section.heading}</h2>
+            )}
+            {section.items.map((faq, i) => (
+              <div key={i} className="bg-[#ECE9ED]/60 p-6 rounded-2xl border border-[#E6E9ED]">
+                <h3 className="font-semibold text-black">{faq.q}</h3>
+                <p className="text-[#634B6F] font-normal mt-2 leading-relaxed">{faq.a}</p>
+                {faq.bullets && (
+                  <ul className="list-disc pl-5 mt-2 space-y-1 text-[#634B6F] font-normal leading-relaxed">
+                    {faq.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                )}
+                {faq.after && (
+                  <p className="text-[#634B6F] font-normal mt-2 leading-relaxed">{faq.after}</p>
+                )}
+              </div>
+            ))}
           </div>
         ))}
       </div>

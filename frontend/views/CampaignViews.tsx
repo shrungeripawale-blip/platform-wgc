@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Button, PageHeader, Input, AddressFields, NoticeModal } from '../components/SharedUI';
 import { ViewState, Template, CampaignDraft, UserProfile, StoreInfo, PreviewData } from '../types';
-import { MOCK_TEMPLATES, CATEGORIES, CATEGORY_BADGE_STYLES, ASPECT_RATIOS, MEDIA_GROUPS, MAX_CREATIVES_PER_SESSION, formatAddress, getRatioDisplayLabel } from '../constants';
+import { MOCK_TEMPLATES, CATEGORIES, CATEGORY_BADGE_STYLES, THEME_PREVIEW_DESCRIPTIONS, ASPECT_RATIOS, MEDIA_GROUPS, MAX_CREATIVES_PER_SESSION, getRatioDisplayLabel, formatAddress } from '../constants';
 import { Search, Filter, Download, Share2, Copy, Check, Loader2, Image as ImageIcon, MapPin, Phone, Globe, X, ChevronLeft, ChevronRight, ChevronDown, ArrowRight, UploadCloud, AlertTriangle, CheckCircle2, Eye } from 'lucide-react';
 
 interface FlowProps {
@@ -231,15 +231,15 @@ export const GalleryView: React.FC<FlowProps> = ({ onNavigate, onSelectTemplate,
 
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
         <div className="flex flex-col sm:flex-row gap-3 w-full">
-          {/* Occasion filter */}
-          <div className="relative w-full sm:w-56">
+          {/* Theme filter */}
+          <div className="relative w-full sm:w-64">
             <select
               value={activeCategory}
               onChange={(e) => setActiveCategory(e.target.value)}
               className="appearance-none w-full pl-4 pr-11 py-3 min-h-[46px] border border-[#634B6F]/40 rounded-lg focus:ring-2 focus:ring-[#704287] focus:border-[#704287] outline-none text-sm font-medium text-black bg-white cursor-pointer hover:border-[#704287]/70 transition-colors"
             >
               {CATEGORIES.map(cat => (
-                <option key={cat} value={cat}>{cat === 'All' ? 'All Occasions' : cat}</option>
+                <option key={cat} value={cat}>{cat === 'All' ? 'All Themes' : cat}</option>
               ))}
             </select>
             <ChevronDown className="w-4 h-4 text-[#634B6F] pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
@@ -250,7 +250,7 @@ export const GalleryView: React.FC<FlowProps> = ({ onNavigate, onSelectTemplate,
               onChange={(e) => setActiveRatioFilter(e.target.value)}
               className="appearance-none w-full pl-4 pr-11 py-3 min-h-[46px] border border-[#634B6F]/40 rounded-lg focus:ring-2 focus:ring-[#704287] focus:border-[#704287] outline-none text-sm font-medium text-black bg-white cursor-pointer hover:border-[#704287]/70 transition-colors"
             >
-              <option value="All">All Sizes</option>
+              <option value="All">All Formats</option>
               {MEDIA_GROUPS.map(group => (
                 <optgroup key={group} label={group}>
                   {ASPECT_RATIOS.filter(r => r.group === group).map(r => (
@@ -347,7 +347,9 @@ export const GalleryView: React.FC<FlowProps> = ({ onNavigate, onSelectTemplate,
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              <p className="text-[#634B6F] font-normal mb-8">This template is perfect for {previewTemplate.category.toLowerCase()} promotions. It includes placeholders for your store logo, address, and contact details.</p>
+              <p className="text-[#634B6F] font-normal mb-8 leading-relaxed">
+                {THEME_PREVIEW_DESCRIPTIONS[previewTemplate.category] || 'A versatile creative for your brand promotions. Customise this creative with your jewellery, logo and store details.'}
+              </p>
 
               <div className="mt-auto space-y-3">
                 <Button size="lg" fullWidth onClick={() => {
@@ -559,7 +561,7 @@ export const EditorView: React.FC<FlowProps> = ({ onNavigate, selectedTemplates,
   return (
     <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 py-4 sm:py-8 flex flex-col h-[calc(100vh-4rem)] bg-white">
       <div className="px-2 sm:px-0">
-        <PageHeader title="Add Your Details" onBack={() => onNavigate('gallery')} />
+        <PageHeader title="Customise Your Creative" onBack={() => onNavigate('gallery')} />
         <p className="text-[#634B6F] font-normal mb-6">Provide the information to personalise your selected creatives.</p>
       </div>
 

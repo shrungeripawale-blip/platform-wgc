@@ -14,14 +14,14 @@ interface DashboardProps {
 export const DashboardView: React.FC<DashboardProps> = ({ user, onNavigate, onEditCampaign }) => {
   // Mock saved campaigns with official Base Creatives (first-time users start with none)
   const [savedCampaigns, setSavedCampaigns] = useState(user.isNewUser ? [] : [
-    { id: 'c1', name: 'Diwali Special', date: 'Oct 24, 2023', thumbnail: '/creatives/full-page-diwali.jpg', category: 'Diwali', templateId: 't1', ratioId: '610x794', ratioClass: 'aspect-[610/794]' },
-    { id: 'c2', name: 'Wedding Collection', date: 'Oct 22, 2023', thumbnail: '/creatives/half-page-wedding.jpg', category: 'Wedding', templateId: 't2', ratioId: '936x709', ratioClass: 'aspect-[936/709]' },
-    { id: 'c3', name: 'Concert Tickets', date: 'Oct 15, 2023', thumbnail: '/creatives/social-media-concert.jpg', category: 'Concert', templateId: 't3', ratioId: '621x621', ratioClass: 'aspect-square' },
-    { id: 'c4', name: 'Office Supplies', date: 'Oct 10, 2023', thumbnail: '/creatives/poster-office.jpg', category: 'Office', templateId: 't4', ratioId: '610x794', ratioClass: 'aspect-[610/794]' },
-    { id: 'c5', name: 'Diwali Gifts', date: 'Oct 05, 2023', thumbnail: '/creatives/social-media-diwali.jpg', category: 'Diwali', templateId: 't5', ratioId: '621x621', ratioClass: 'aspect-square' },
-    { id: 'c6', name: 'Wedding Decor', date: 'Oct 01, 2023', thumbnail: '/creatives/half-page-wedding.jpg', category: 'Wedding', templateId: 't6', ratioId: '936x709', ratioClass: 'aspect-[936/709]' },
-    { id: 'c7', name: 'Music Festival', date: 'Sep 28, 2023', thumbnail: '/creatives/full-page-concert.jpg', category: 'Concert', templateId: 't7', ratioId: '610x794', ratioClass: 'aspect-[610/794]' },
-    { id: 'c8', name: 'Corporate Event', date: 'Sep 25, 2023', thumbnail: '/creatives/half-page-office.jpg', category: 'Office', templateId: 't8', ratioId: '936x709', ratioClass: 'aspect-[936/709]' },
+    { id: 'c1', name: 'Diwali Special', date: 'Oct 24, 2023', thumbnail: '/creatives/full-page-diwali.jpg', category: 'Festive Togetherness', templateId: 't1', ratioId: '610x794', ratioClass: 'aspect-[610/794]' },
+    { id: 'c2', name: 'Wedding Collection', date: 'Oct 22, 2023', thumbnail: '/creatives/half-page-wedding.jpg', category: 'Wedding & Bridal Moment', templateId: 't2', ratioId: '936x709', ratioClass: 'aspect-[936/709]' },
+    { id: 'c3', name: 'Concert Tickets', date: 'Oct 15, 2023', thumbnail: '/creatives/social-media-concert.jpg', category: 'Concert & Live Event', templateId: 't3', ratioId: '621x621', ratioClass: 'aspect-square' },
+    { id: 'c4', name: 'Office Supplies', date: 'Oct 10, 2023', thumbnail: '/creatives/poster-office.jpg', category: 'Corporate Professional', templateId: 't4', ratioId: '610x794', ratioClass: 'aspect-[610/794]' },
+    { id: 'c5', name: 'Diwali Gifts', date: 'Oct 05, 2023', thumbnail: '/creatives/social-media-diwali.jpg', category: 'Festive Togetherness', templateId: 't5', ratioId: '621x621', ratioClass: 'aspect-square' },
+    { id: 'c6', name: 'Wedding Decor', date: 'Oct 01, 2023', thumbnail: '/creatives/half-page-wedding.jpg', category: 'Wedding & Bridal Moment', templateId: 't6', ratioId: '936x709', ratioClass: 'aspect-[936/709]' },
+    { id: 'c7', name: 'Music Festival', date: 'Sep 28, 2023', thumbnail: '/creatives/full-page-concert.jpg', category: 'Concert & Live Event', templateId: 't7', ratioId: '610x794', ratioClass: 'aspect-[610/794]' },
+    { id: 'c8', name: 'Corporate Event', date: 'Sep 25, 2023', thumbnail: '/creatives/half-page-office.jpg', category: 'Corporate Professional', templateId: 't8', ratioId: '936x709', ratioClass: 'aspect-[936/709]' },
   ]);
   const hasNoCreatives = savedCampaigns.length === 0;
   const [showSelectLimit, setShowSelectLimit] = useState(false);
@@ -92,7 +92,7 @@ export const DashboardView: React.FC<DashboardProps> = ({ user, onNavigate, onEd
       <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold text-black">{user.isNewUser ? 'Welcome' : `Welcome Back, ${user.businessName}`}</h1>
-          <p className="text-[#634B6F] font-normal mt-1">Ready to create your next promotion?</p>
+          <p className="text-[#634B6F] font-normal mt-1">Select a campaign creative to start generating marketing collaterals.</p>
         </div>
         <Button
           variant="gold"
@@ -105,7 +105,7 @@ export const DashboardView: React.FC<DashboardProps> = ({ user, onNavigate, onEd
         </Button>
       </div>
 
-      {/* Occasion + Size filters (shown to all users) */}
+      {/* Theme + Format filters (shown to all users) */}
       <div className="mb-8 flex flex-col sm:flex-row gap-3">
             <div className="relative w-full sm:w-64">
               <select
@@ -114,7 +114,7 @@ export const DashboardView: React.FC<DashboardProps> = ({ user, onNavigate, onEd
                 className="appearance-none w-full pl-4 pr-11 py-3 min-h-[46px] border border-[#634B6F]/40 rounded-lg focus:ring-2 focus:ring-[#704287] focus:border-[#704287] outline-none text-sm font-medium text-black bg-white cursor-pointer hover:border-[#704287]/70 transition-colors"
               >
                 {CATEGORIES.map(cat => (
-                  <option key={cat} value={cat}>{cat === 'All' ? 'All Occasions' : cat}</option>
+                  <option key={cat} value={cat}>{cat === 'All' ? 'All Themes' : cat}</option>
                 ))}
               </select>
               <ChevronDown className="w-4 h-4 text-[#634B6F] pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
@@ -125,7 +125,7 @@ export const DashboardView: React.FC<DashboardProps> = ({ user, onNavigate, onEd
                 onChange={(e) => setSizeFilter(e.target.value)}
                 className="appearance-none w-full pl-4 pr-11 py-3 min-h-[46px] border border-[#634B6F]/40 rounded-lg focus:ring-2 focus:ring-[#704287] focus:border-[#704287] outline-none text-sm font-medium text-black bg-white cursor-pointer hover:border-[#704287]/70 transition-colors"
               >
-                <option value="All">All Sizes</option>
+                <option value="All">All Formats</option>
                 {MEDIA_GROUPS.map(group => (
                   <optgroup key={group} label={group}>
                     {ASPECT_RATIOS.filter(r => r.group === group).map(r => (
