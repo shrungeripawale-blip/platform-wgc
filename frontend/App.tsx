@@ -172,20 +172,22 @@ const LandingFooter: React.FC<{ onNavigate: (view: ViewState) => void }> = ({ on
             >
               Terms of Use
             </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('terms')}
+            <a
+              href="https://www.gold.org/terms-and-conditions"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-[#E5A9FF] hover:text-[#F2BE42] transition-colors"
             >
               Terms and Conditions
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('privacy')}
+            </a>
+            <a
+              href="https://www.gold.org/privacy-policy"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-[#E5A9FF] hover:text-[#F2BE42] transition-colors"
             >
               Privacy Policy
-            </button>
+            </a>
           </nav>
         </div>
         <div className="border-t border-white/10 pt-6 flex items-center justify-start">
@@ -303,7 +305,6 @@ export default function App() {
         <CookieBanner
           onAccept={() => setShowCookieBanner(false)}
           onReject={() => setShowCookieBanner(false)}
-          onOpenLegal={() => navigate('privacy')}
         />
       )}
     </div>

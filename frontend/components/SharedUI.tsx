@@ -318,8 +318,7 @@ export const ShareBand: React.FC = () => {
 export const CookieBanner: React.FC<{
   onAccept: () => void;
   onReject: () => void;
-  onOpenLegal: () => void;
-}> = ({ onAccept, onReject, onOpenLegal }) => (
+}> = ({ onAccept, onReject }) => (
   <div
     role="region"
     aria-label="Cookie Notice"
@@ -329,13 +328,14 @@ export const CookieBanner: React.FC<{
       <p className="text-sm font-normal text-[#634B6F] leading-relaxed">
         <span className="font-semibold text-[#381F49] mr-1.5">We use cookies</span>
         to enhance your browsing experience and analyse site traffic. By clicking &ldquo;Accept All&rdquo;, you consent to our use of cookies. Read our{' '}
-        <button
-          type="button"
-          onClick={onOpenLegal}
+        <a
+          href="https://www.gold.org/privacy-policy"
+          target="_blank"
+          rel="noopener noreferrer"
           className="bh-link text-[#704287] hover:text-[#381F49] font-medium"
         >
           Privacy Policy
-        </button>.
+        </a>.
       </p>
       <div className="flex items-center gap-3 shrink-0">
         <Button variant="outline" size="sm" onClick={onReject} className="flex-1 sm:flex-initial whitespace-nowrap px-4">
