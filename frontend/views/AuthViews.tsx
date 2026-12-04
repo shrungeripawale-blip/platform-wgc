@@ -296,10 +296,12 @@ export const LandingView: React.FC<AuthProps> = ({ onNavigate, user }) => {
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-6 leading-[1.14]">
             <span className="bh-line-mask">
-              <span className="bh-line-inner">Customise &lsquo;Moment is Gold&rsquo;</span>
+              <span className="bh-line-inner">
+                Customise <span className="text-[#F2BE42]">&lsquo;Moment is Gold&rsquo;</span>
+              </span>
             </span>
             <span className="bh-line-mask">
-              <span className="bh-line-inner bh-d1 text-[#F2BE42] font-bold">creatives with your own brand.</span>
+              <span className="bh-line-inner bh-d1 text-white font-bold">creatives with your own brand.</span>
             </span>
           </h1>
           <p className="bh-fade-up bh-d2 text-lg sm:text-xl font-normal text-white/85 mb-10 max-w-3xl mx-auto leading-relaxed">
