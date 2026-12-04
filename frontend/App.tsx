@@ -161,28 +161,28 @@ const LandingFooter: React.FC<{ onNavigate: (view: ViewState) => void }> = ({ on
             <button
               type="button"
               onClick={() => onNavigate('faq')}
-              className="bh-link text-[#E5A9FF] hover:text-[#F2BE42] transition-colors"
+              className="text-[#E5A9FF] hover:text-[#F2BE42] transition-colors"
             >
               FAQs
             </button>
             <button
               type="button"
               onClick={() => onNavigate('terms_of_use')}
-              className="bh-link text-[#E5A9FF] hover:text-[#F2BE42] transition-colors"
+              className="text-[#E5A9FF] hover:text-[#F2BE42] transition-colors"
             >
               Terms of Use
             </button>
             <button
               type="button"
               onClick={() => onNavigate('terms')}
-              className="bh-link text-[#E5A9FF] hover:text-[#F2BE42] transition-colors"
+              className="text-[#E5A9FF] hover:text-[#F2BE42] transition-colors"
             >
               Terms and Conditions
             </button>
             <button
               type="button"
               onClick={() => onNavigate('privacy')}
-              className="bh-link text-[#E5A9FF] hover:text-[#F2BE42] transition-colors"
+              className="text-[#E5A9FF] hover:text-[#F2BE42] transition-colors"
             >
               Privacy Policy
             </button>
