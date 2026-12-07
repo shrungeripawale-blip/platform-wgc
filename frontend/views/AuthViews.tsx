@@ -778,7 +778,7 @@ export const RegisterView: React.FC<AuthProps> = ({ onNavigate, onSetAuthMode })
       {showGstPopup && (
         <NoticeModal
           title="GST Verification Required"
-          message="Please verify your GST number before agreeing to the Goldify Terms of Use."
+          message="Please verify your GST number before accepting the Goldify Terms of Use."
           actionLabel="Verify GST"
           onAction={handleGstPopupAction}
           onClose={() => setShowGstPopup(false)}

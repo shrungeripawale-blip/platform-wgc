@@ -368,7 +368,7 @@ export const TopNav: React.FC<{
     <>
       <header className="bg-[#381F49] border-b border-[#F2BE42]/75 sticky top-0 z-50 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-16 items-center relative">
+          <div className="flex justify-between h-[72px] items-center relative">
             
             {/* Left: Logo on Homepage, or Home Icon (if logged in) on inner pages */}
             {isLanding ? (
@@ -377,9 +377,9 @@ export const TopNav: React.FC<{
                 onClick={() => onNavigate(isLoggedIn ? 'dashboard' : 'landing')}
               >
                 <img
-                  src="/goldify-logo-nav.png"
+                  src="/goldify-logo-full.png"
                   alt="Goldify"
-                  className="h-11 w-auto object-contain select-none"
+                  className="h-12 sm:h-14 w-auto object-contain select-none"
                 />
               </div>
             ) : (
@@ -396,15 +396,15 @@ export const TopNav: React.FC<{
                   )}
                 </div>
 
-                {/* Center: Goldify Logo (gold on plum) on all non-homepage views */}
+                {/* Center: Goldify Logo with tagline (gold on plum) on all non-homepage views */}
                 <div 
                   className="flex items-center justify-center cursor-pointer flex-1" 
                   onClick={() => onNavigate(isLoggedIn ? 'dashboard' : 'landing')}
                 >
                   <img
-                    src="/goldify-logo-nav.png"
+                    src="/goldify-logo-full.png"
                     alt="Goldify"
-                    className="h-11 w-auto object-contain select-none"
+                    className="h-12 sm:h-14 w-auto object-contain select-none"
                   />
                 </div>
               </>

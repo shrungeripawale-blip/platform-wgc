@@ -299,15 +299,15 @@ export const THEME_PREVIEW_DESCRIPTIONS: Record<string, string> = {
 export const MEDIA_GROUPS = ['Print Ads', 'Social Media', 'Outdoor', 'Collaterals'] as const;
 
 export const ASPECT_RATIOS = [
-  { id: '610x794', name: 'Full Page', class: 'aspect-[610/794]', group: 'Print Ads' },
-  { id: '936x709', name: 'Half Page', class: 'aspect-[936/709]', group: 'Print Ads' },
+  { id: '610x794', name: 'Vertical Full Page', class: 'aspect-[610/794]', group: 'Print Ads' },
+  { id: '936x709', name: 'Horizontal Half Page', class: 'aspect-[936/709]', group: 'Print Ads' },
   { id: '468x709', name: 'Quarter Page', class: 'aspect-[468/709]', group: 'Print Ads' },
   { id: '621x621', name: '1:1 Square Post', class: 'aspect-square', group: 'Social Media' },
   { id: 'outdoor-1x1', name: '1:1', class: 'aspect-square', group: 'Outdoor' },
   { id: 'outdoor-2x1', name: '2:1', class: 'aspect-[2/1]', group: 'Outdoor' },
   { id: 'outdoor-1x2', name: '1:2', class: 'aspect-[1/2]', group: 'Outdoor' },
-  { id: 'standee-10800x21600', name: 'Standee (10800 × 21600 px)', class: 'aspect-[1/2]', group: 'Collaterals' },
-  { id: 'poster-5700x4200', name: 'Poster (5700 × 4200 px)', class: 'aspect-[19/14]', group: 'Collaterals' },
+  { id: 'standee-10800x21600', name: 'Standee 3x6 ft', class: 'aspect-[1/2]', group: 'Collaterals' },
+  { id: 'poster-5700x4200', name: 'Poster 14x19 inch', class: 'aspect-[19/14]', group: 'Collaterals' },
 ];
 
 export const getRatioDisplayLabel = (ratioId?: string, fallbackClass?: string) => {

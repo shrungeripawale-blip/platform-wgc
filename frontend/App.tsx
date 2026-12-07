@@ -296,8 +296,8 @@ export default function App() {
       {/* Remarketing band — homepage for logged-out (landing) and logged-in (dashboard) users */}
       {(state.currentView === 'landing' || (state.currentView === 'dashboard' && state.user)) && <ShareBand />}
       
-      {/* Grounded Plum 900 Goldify Brand Footer for Landing */}
-      {state.currentView === 'landing' && (
+      {/* Grounded Plum 900 Goldify Brand Footer — shown on Landing and logged-in pages */}
+      {(state.currentView === 'landing' || (Boolean(state.user) && state.currentView !== 'editor' && state.currentView !== 'generating')) && (
         <LandingFooter onNavigate={navigate} />
       )}
 

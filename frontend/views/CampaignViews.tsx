@@ -239,7 +239,7 @@ export const GalleryView: React.FC<FlowProps> = ({ onNavigate, onSelectTemplate,
               className="appearance-none w-full pl-4 pr-11 py-3 min-h-[46px] border border-[#634B6F]/40 rounded-lg focus:ring-2 focus:ring-[#704287] focus:border-[#704287] outline-none text-sm font-medium text-black bg-white cursor-pointer hover:border-[#704287]/70 transition-colors"
             >
               {CATEGORIES.map(cat => (
-                <option key={cat} value={cat}>{cat === 'All' ? 'All Themes' : cat}</option>
+                <option key={cat} value={cat}>{cat === 'All' ? 'All Categories' : cat}</option>
               ))}
             </select>
             <ChevronDown className="w-4 h-4 text-[#634B6F] pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
